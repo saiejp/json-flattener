@@ -114,8 +114,9 @@ public class JsonFlattener {
             fields.add(arrayLengthField);
             
             // Process array elements
+            String prefixHelper = prefix.substring(prefix.lastIndexOf(".") + 1);
             for (int i = 0; i < node.size(); i++) {
-                String newPrefix = prefix + "[" + i + "]";
+                String newPrefix = prefix + "[" + i + "]." + prefixHelper;
                 flattenNode(node.get(i), newPrefix, fields);
             }
             
